@@ -4,7 +4,7 @@ import type { Session } from '@supabase/supabase-js';
 import { supabase, invalidAuthConfiguration } from '@/lib/supabase';
 
 export type Membership = { family_id: string; role: 'parent' | 'child' };
-export type Child = { id: string; display_name: string; avatar: string; color: string };
+export type Child = { id: string; display_name: string; avatar: string; color: string; active: boolean };
 type AuthState = {
   mode: 'demo' | 'config-error' | 'loading' | 'signed-out' | 'ready' | 'unassigned' | 'error';
   membership?: Membership;
@@ -14,10 +14,12 @@ type AuthState = {
 type AuthContextValue = AuthState & {
   signIn: (identifier: string, password: string) => Promise<string | null>;
   signOut: () => Promise<string | null>;
+  refresh: () => void;
 };
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const [revision, setRevision] = useState(0);
   const [session, setSession] = useState<Session | null>(null);
   const [initialized, setInitialized] = useState(!supabase);
   const [verified, setVerified] = useState<{ token: string; state: AuthState } | null>(null);
@@ -67,20 +69,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return;
         }
         const membership: Membership = { family_id: data.family_id, role: data.role as Membership['role'] };
-        const [fam, profiles] = await Promise.all([
+        const [fam, profiles, memberships] = await Promise.all([
           client.from('families').select('display_name').eq('id', membership.family_id).single(),
-          client.from('children').select('id,display_name,avatar,color').eq('family_id', membership.family_id),
+          client.from('children').select('id,user_id,display_name,avatar,color').eq('family_id', membership.family_id),
+          client.from('memberships').select('user_id,active').eq('family_id',membership.family_id),
         ]);
         if (!alive) return;
-        if (fam.error || profiles.error || !fam.data) throw new Error('Não foi possível carregar o perfil');
-        setVerified({ token, state: { mode: 'ready', membership, familyName: fam.data.display_name, children: profiles.data ?? [] } });
+        if (fam.error || profiles.error || memberships.error || !fam.data) throw new Error('Não foi possível carregar o perfil');
+        setVerified({ token, state: { mode: 'ready', membership, familyName: fam.data.display_name, children: (profiles.data ?? []).map(({user_id, ...child}) => ({...child, active: memberships.data?.some(m => m.user_id === user_id && m.active) ?? false})) } });
       } catch {
         if (alive) setVerified({ token, state: { mode: 'error' } });
       }
     }
     void load();
     return () => { alive = false; };
-  }, [session]);
+  }, [session, revision]);
   const state: AuthState = !supabase
     ? { mode: invalidAuthConfiguration ? 'config-error' : 'demo' }
     : !initialized ? { mode: 'loading' } : !session ? { mode: 'signed-out' }
@@ -106,7 +109,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return 'Não foi possível sair agora. Feche o aplicativo antes de compartilhar o aparelho.';
     }
   };
-  return <AuthContext.Provider value={{ ...state, signIn, signOut }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ ...state, signIn, signOut, refresh: () => setRevision(n => n + 1) }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

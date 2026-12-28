@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Text, TextInput, StyleSheet, View } from 'react-native';
 import { useAuth } from '@/auth/AuthProvider';
 import { Brand, Button, Caption, Card, Copy, Heading, Notice, Screen } from '@/components/ui';
+import { ParentAccounts } from '@/components/ParentAccounts';
 import { colors as c } from '@/theme/colors';
 
 export function AuthHome() {
@@ -34,15 +35,16 @@ export function AuthHome() {
         <Text style={s.label}>Senha</Text>
         <TextInput style={s.input} accessibilityLabel="Senha" value={password} onChangeText={setPassword} autoCapitalize="none" autoComplete="current-password" secureTextEntry editable={!busy} />
         <Button title={busy ? 'Entrando...' : 'Entrar'} onPress={() => void enter()} />
-        <Caption>As contas do piloto são criadas pela administração. Fale com o responsável se precisar de acesso.</Caption>
+        <Caption>O primeiro responsável é cadastrado pela administração. Fale com o responsável se precisar de acesso.</Caption>
       </Card> :
       auth.mode === 'ready' ? <>
         <Card><Heading>{auth.membership?.role === 'parent' ? 'Minha família' : 'Minha conta'}</Heading>
           <Copy>{auth.familyName}</Copy>
-          {auth.children?.map(child => <View key={child.id} style={s.child}><Text style={s.avatar}>{child.avatar}</Text><View style={{flex:1}}><Copy>{child.display_name}</Copy><Caption>Perfil individual</Caption></View></View>)}
+          {auth.children?.map(child => <View key={child.id} style={s.child}><Text style={s.avatar}>{child.avatar}</Text><View style={{flex:1}}><Copy>{child.display_name}</Copy><Caption>{child.active ? 'Perfil individual · ativo' : 'Acesso bloqueado'}</Caption></View></View>)}
           {!auth.children?.length && <Caption>Nenhum perfil infantil vinculado.</Caption>}
           <Notice>Prévia autenticada dos perfis. Tarefas, mesada e cofrinhos reais ainda não estão habilitados.</Notice>
         </Card>
+        {auth.membership?.role === 'parent' && <ParentAccounts />}
         <Button title={busy ? 'Saindo...' : 'Sair'} secondary onPress={() => void leave()} />
       </> :
       <Card><Heading>{auth.mode === 'unassigned' ? 'Acesso ainda não liberado' : 'Não foi possível verificar seu acesso'}</Heading>

@@ -28,7 +28,7 @@ test('Postgres RLS restricts family directory and prevents client writes', async
       grant usage on schema auth to anon, authenticated, service_role;
       grant execute on function auth.uid() to anon, authenticated, service_role;
     `);
-    await db.exec(await readFile(new URL('../supabase/migrations/20261228185211_family_auth_base.sql', import.meta.url), 'utf8'));
+    await db.exec(await readFile(new URL('../supabase/migrations/20261228190545_family_auth_base.sql', import.meta.url), 'utf8'));
     for (const id of [ids.parent1, ids.child1, ids.child2, ids.parent2, ids.child3, ids.unassigned]) {
       await db.query('insert into auth.users(id) values ($1)', [id]);
     }
