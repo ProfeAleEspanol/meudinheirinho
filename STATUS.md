@@ -27,7 +27,17 @@ A fase 0 era demonstrativa, sem dados reais. Consulte fase 1 para o estado atual
 - [x] Teste HTTP hospedado: 401 sem login, com chave publicável sem usuário e com JWT inválido.
 - [x] Testes reais no projeto dedicado: dois responsáveis e dois perfis infantis fictícios; login, conta sem vínculo (zero dados/403), criação pelo responsável, isolamento entre famílias, bloqueio de escrita/RPC por criança, bloqueio cruzado negado e revogação com token já emitido.
 - [x] Todos os vínculos fictícios foram desativados após os testes; nenhuma informação pessoal usada.
-- [ ] Remover usuários fictícios no painel Auth e registros de teste remanescentes; configurar acesso inicial adulto. Recuperação e reativação administrativas.
+- [x] Usuários fictícios removidos do Auth; conta adulta inicial vinculada e verificada.
+- [ ] Remover famílias fictícias vazias remanescentes; recuperação e reativação administrativas.
 - [ ] Sessão segura persistente e testes iOS/Android.
-A base inicial e o gerenciamento de acessos foram implantados no projeto dedicado. Os testes reais da API passaram. Acesso adulto inicial, configuração global adicional de Auth e testes de interface/dispositivos permanecem pendentes.
+A base inicial e o gerenciamento de acessos foram implantados no projeto dedicado. Os testes reais da API passaram. Configuração global adicional de Auth, login da conta adulta na interface e testes de dispositivos permanecem pendentes.
 - [x] Smoke web: sem configuração continua em demonstração; com configuração sintética abre login, valida campos e bloqueia as rotas de demonstração. A autenticação real da API foi testada separadamente conforme acima; falta smoke test da interface autenticada.
+
+
+## Fase 2 — tarefas, hábitos, desafios e aprovações
+- [x] Migration local com tarefas por perfil, atribuição compartilhada, recorrência diária/semanal/pontual, RLS e grants restritos.
+- [x] Interface autenticada para criar, arquivar, concluir e revisar atividades. Hábitos sem pagamento; extras separados; créditos regulares em centavos limitados a R$ 50/mês/criança por data da atividade. Aprovação idempotente, bloqueio por perfil e trilha de eventos.
+- [x] Sete testes locais (incluindo isolamento, dupla aprovação, teto, extras, hábitos, devolução/reenviar e arquivamento); TypeScript, lint e export web passaram.
+- [ ] Implantar migration com autorização e validar permissões e fluxos com tokens reais. Teste local é em Postgres WASM, sem teste de concorrência multiconexão.
+- [ ] Testes de interface autenticada em dispositivos, lembretes com horário, descontos revisados, fechamento mensal, pagamentos e cofrinhos.
+- Atribuição compartilhada cria uma atividade por criança, sem dividir automaticamente um único valor. Atividades recorrentes vigentes a partir da criação; submissão apenas na data prevista em horário de São Paulo. Teto fixo nesta fase, sujeito à configuração futura. O teto não garante R$ 50 se as tarefas aprovadas somarem menos. Não usar como carteira financeira ou em produção antes de validar os fluxos hospedados.

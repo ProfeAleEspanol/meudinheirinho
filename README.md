@@ -2,7 +2,7 @@
 
 Aplicativo multiplataforma de organização familiar e educação financeira, em desenvolvimento. **Pequenas atitudes, grandes conquistas.**
 
-A versão inicial é uma prévia visual em React Native, Expo, Expo Router e TypeScript, com dados fictícios. A base do banco foi aplicada ao ambiente dedicado de desenvolvimento, com autenticação e gerenciamento de acessos ainda em validação; não há persistência de tarefas, notificações ou movimentação financeira real.
+A versão inicial é uma prévia visual em React Native, Expo, Expo Router e TypeScript, com dados fictícios. A base do banco foi aplicada ao ambiente dedicado de desenvolvimento, com autenticação e gerenciamento de acessos ainda em validação; o módulo de atividades está em desenvolvimento, com testes locais e ativação hospedada controlada. Ainda não há notificações, pagamentos ou movimentação financeira real.
 
 ## Executar localmente
 

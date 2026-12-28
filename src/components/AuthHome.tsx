@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ActivityIndicator, Text, TextInput, StyleSheet, View } from 'react-native';
 import { useAuth } from '@/auth/AuthProvider';
 import { Brand, Button, Caption, Card, Copy, Heading, Notice, Screen } from '@/components/ui';
+import { TaskBoard } from '@/components/TaskBoard';
 import { ParentAccounts } from '@/components/ParentAccounts';
 import { colors as c } from '@/theme/colors';
 
@@ -42,9 +43,10 @@ export function AuthHome() {
           <Copy>{auth.familyName}</Copy>
           {auth.children?.map(child => <View key={child.id} style={s.child}><Text style={s.avatar}>{child.avatar}</Text><View style={{flex:1}}><Copy>{child.display_name}</Copy><Caption>{child.active ? 'Perfil individual · ativo' : 'Acesso bloqueado'}</Caption></View></View>)}
           {!auth.children?.length && <Caption>Nenhum perfil infantil vinculado.</Caption>}
-          <Notice>Prévia autenticada dos perfis. Tarefas, mesada e cofrinhos reais ainda não estão habilitados.</Notice>
+          <Notice>As contas são individuais. Cofrinhos, descontos revisados, lembretes e fechamento mensal ainda estão em desenvolvimento.</Notice>
         </Card>
         {auth.membership?.role === 'parent' && <ParentAccounts />}
+        <TaskBoard />
         <Button title={busy ? 'Saindo...' : 'Sair'} secondary onPress={() => void leave()} />
       </> :
       <Card><Heading>{auth.mode === 'unassigned' ? 'Acesso ainda não liberado' : 'Não foi possível verificar seu acesso'}</Heading>
