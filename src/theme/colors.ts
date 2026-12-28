@@ -1,0 +1,16 @@
+export const colors = {
+  primary: '#145C4B',
+  primaryDeep: '#0F4539',
+  gold: '#F8CC65',
+  lavender: '#EDE8FA',
+  blue: '#DBEFFF',
+  coral: '#FBE3DF',
+  background: '#F7F8F4',
+  surface: '#FFFFFF',
+  text: '#25352F',
+  muted: '#52655C',
+  border: '#E1E7E0',
+  positive: '#1D7650',
+  danger: '#A42626',
+  white: '#FFFFFF',
+} as const;

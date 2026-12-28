@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Meu Dinheirinho",
+    "slug": "meudinheirinho",
+    "version": "0.1.0",
+    "scheme": "meudinheirinho",
+    "userInterfaceStyle": "automatic",
+    "web": { "output": "single" },
+    "plugins": ["expo-router"]
+  }
+}
