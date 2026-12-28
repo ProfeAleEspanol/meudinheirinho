@@ -42,6 +42,7 @@ A base inicial e o gerenciamento de acessos foram implantados no projeto dedicad
 - [x] Quatro requisições anônimas hospedadas (três leituras e uma aprovação) retornaram HTTP 401.
 - [ ] Validar fluxos de atividades com JWTs reais e concorrência multiconexão. Teste funcional até aqui usa Postgres WASM local.
 - [ ] Aviso do Supabase: proteção de senhas vazadas desativada (recurso Pro ou superior); não contratar plano pago. Confirmar senha adulta forte/única e requisitos globais.
-- [x] Configuração da publicação web preparada (build com chave publicável obrigatória, rotas e cabeçalhos). Hospedagem ainda não conectada/publicada.
-- [ ] Testes de interface autenticada em dispositivos, lembretes com horário, descontos revisados, fechamento mensal, pagamentos e cofrinhos.
+- [x] Configuração da publicação web preparada (build com chave publicável obrigatória, rotas e cabeçalhos). Primeiro piloto HTTPS publicado em projeto Hobby Vercel, a partir do commit 960fd67 da branch de desenvolvimento. A configuração contém somente a URL e a chave publicável do projeto dedicado (não versionadas).
+- [x] Smoke test da hospedagem: raiz e rotas de criança/responsável HTTP 200 com cabeçalhos noindex, no-referrer, DENY; ambas as rotas redirecionaram para o login no navegador sem sessão.
+- [ ] Testes de interface autenticada em dispositivos com perfil fictício, lembretes com horário, descontos revisados, fechamento mensal, pagamentos e cofrinhos.
 - Atribuição compartilhada cria uma atividade por criança, sem dividir automaticamente um único valor. Atividades recorrentes vigentes a partir da criação; submissão apenas na data prevista em horário de São Paulo. Teto fixo nesta fase, sujeito à configuração futura. O teto não garante R$ 50 se as tarefas aprovadas somarem menos. Não usar como carteira financeira ou em produção antes de validar os fluxos hospedados.
