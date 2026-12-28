@@ -2,7 +2,7 @@
 
 Aplicativo multiplataforma de organização familiar e educação financeira, em desenvolvimento. **Pequenas atitudes, grandes conquistas.**
 
-A versão inicial é uma prévia visual em React Native, Expo, Expo Router e TypeScript, com dados fictícios. A base do banco foi aplicada ao ambiente dedicado de desenvolvimento, com autenticação e gerenciamento de acessos ainda em validação; o módulo de atividades está em desenvolvimento, com testes locais e ativação hospedada controlada. Ainda não há notificações, pagamentos ou movimentação financeira real.
+A versão inicial é uma prévia visual em React Native, Expo, Expo Router e TypeScript, com dados fictícios. A base do banco foi aplicada ao ambiente dedicado de desenvolvimento, com autenticação e gerenciamento de acessos ainda em validação; o módulo de atividades foi implantado no banco dedicado, com testes locais e verificação remota inicial de permissões. Ainda não há notificações, pagamentos ou movimentação financeira real.
 
 ## Executar localmente
 
@@ -39,4 +39,4 @@ O repositório contém somente código genérico. Mantenha dados pessoais, rotin
 Este projeto não movimenta dinheiro real. O arquivo THIRD_PARTY_NOTICES.txt preserva os termos do template Expo; o código próprio não possui licença pública escolhida.
 
 ## Autenticação em desenvolvimento
-Veja [SETUP-SUPABASE.md](SETUP-SUPABASE.md) para o estado da integração, migration e testes locais. Não há credenciais neste repositório.
+Veja [DEPLOY-WEB.md](DEPLOY-WEB.md) para preparar a hospedagem do piloto e [SETUP-SUPABASE.md](SETUP-SUPABASE.md) para o estado da integração, migration e testes locais. Não há credenciais neste repositório.

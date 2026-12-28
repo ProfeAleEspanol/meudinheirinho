@@ -38,6 +38,10 @@ A base inicial e o gerenciamento de acessos foram implantados no projeto dedicad
 - [x] Migration local com tarefas por perfil, atribuição compartilhada, recorrência diária/semanal/pontual, RLS e grants restritos.
 - [x] Interface autenticada para criar, arquivar, concluir e revisar atividades. Hábitos sem pagamento; extras separados; créditos regulares em centavos limitados a R$ 50/mês/criança por data da atividade. Aprovação idempotente, bloqueio por perfil e trilha de eventos.
 - [x] Sete testes locais (incluindo isolamento, dupla aprovação, teto, extras, hábitos, devolução/reenviar e arquivamento); TypeScript, lint e export web passaram.
-- [ ] Implantar migration com autorização e validar permissões e fluxos com tokens reais. Teste local é em Postgres WASM, sem teste de concorrência multiconexão.
+- [x] Migration autorizada aplicada no projeto dedicado. Verificadas três tabelas vazias com RLS ativo, sem leitura anônima e sem escrita direta autenticada. Funções públicas invoker, funções privadas definer, negação de execução anônima.
+- [x] Quatro requisições anônimas hospedadas (três leituras e uma aprovação) retornaram HTTP 401.
+- [ ] Validar fluxos de atividades com JWTs reais e concorrência multiconexão. Teste funcional até aqui usa Postgres WASM local.
+- [ ] Aviso do Supabase: proteção de senhas vazadas desativada (recurso Pro ou superior); não contratar plano pago. Confirmar senha adulta forte/única e requisitos globais.
+- [x] Configuração da publicação web preparada (build com chave publicável obrigatória, rotas e cabeçalhos). Hospedagem ainda não conectada/publicada.
 - [ ] Testes de interface autenticada em dispositivos, lembretes com horário, descontos revisados, fechamento mensal, pagamentos e cofrinhos.
 - Atribuição compartilhada cria uma atividade por criança, sem dividir automaticamente um único valor. Atividades recorrentes vigentes a partir da criação; submissão apenas na data prevista em horário de São Paulo. Teto fixo nesta fase, sujeito à configuração futura. O teto não garante R$ 50 se as tarefas aprovadas somarem menos. Não usar como carteira financeira ou em produção antes de validar os fluxos hospedados.

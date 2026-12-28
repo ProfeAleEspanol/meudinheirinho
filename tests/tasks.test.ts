@@ -21,7 +21,7 @@ test('task lifecycle: authorization, shared assignments, recurrence, idempotency
     create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
     grant usage on schema auth to anon,authenticated,service_role;
   `);
-  for(const file of ['20261228190545_family_auth_base.sql','20261228192337_parent_account_management.sql','20261228203014_task_tracking.sql'])await db.exec(await readFile(new URL('../supabase/migrations/'+file,import.meta.url),'utf8'));
+  for(const file of ['20261228190545_family_auth_base.sql','20261228192337_parent_account_management.sql','20261228204344_task_tracking.sql'])await db.exec(await readFile(new URL('../supabase/migrations/'+file,import.meta.url),'utf8'));
   for(const id of ids)await db.query('insert into auth.users values ($1)',[id]);
   await db.exec('set role service_role');
   await db.query("select public.admin_bootstrap_family($1,'Fixture A')",[ids[0]]);
