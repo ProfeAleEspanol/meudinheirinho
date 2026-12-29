@@ -1,4 +1,5 @@
-import { router } from 'expo-router';
+import { useAuth } from '@/auth/AuthProvider';
+import { router, Redirect } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Button, Caption, Card, Heading, Notice, Progress, Screen } from '@/components/ui';
 import { demoFamily } from '@/features/demo';
@@ -6,6 +7,10 @@ import { formatBRL, REGULAR_LIMIT_CENTS, progressPercent } from '@/domain/money'
 import { colors as c } from '@/theme/colors';
 
 export default function ParentScreen() {
+  const auth = useAuth();
+  return auth.mode === 'demo' ? <DemoView /> : <Redirect href="/" />;
+}
+function DemoView() {
   const total = demoFamily.reduce((sum, child) => sum + child.regular + child.bonus, 0);
   const pending = demoFamily.reduce((sum, child) => sum + child.pending, 0);
   return <Screen>

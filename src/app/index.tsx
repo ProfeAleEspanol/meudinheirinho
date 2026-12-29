@@ -1,9 +1,13 @@
+import { useAuth } from '@/auth/AuthProvider';
+import { AuthHome } from '@/components/AuthHome';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Brand, Button, Card, Caption, Heading, Notice, Screen } from '@/components/ui';
 import { colors as c } from '@/theme/colors';
 
 export default function StartScreen() {
+  const auth = useAuth();
+  if (auth.mode !== 'demo') return <AuthHome />;
   return <Screen>
     <Brand />
     <View style={s.hero}>

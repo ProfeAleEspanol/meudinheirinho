@@ -1,5 +1,6 @@
+import { useAuth } from '@/auth/AuthProvider';
 import { useState } from 'react';
-import { router } from 'expo-router';
+import { router, Redirect } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Button, Caption, Card, Copy, Heading, Notice, Progress, Screen } from '@/components/ui';
 import { demoChild } from '@/features/demo';
@@ -10,6 +11,10 @@ type Tab = 'Hoje' | 'Carteira' | 'Sonhos';
 const tabs: Tab[] = ['Hoje', 'Carteira', 'Sonhos'];
 
 export default function ChildScreen() {
+  const auth = useAuth();
+  return auth.mode === 'demo' ? <DemoView /> : <Redirect href="/" />;
+}
+function DemoView() {
   const [tab, setTab] = useState<Tab>('Hoje');
   const [done, setDone] = useState<string[]>(demoChild.tasks.filter(t => t.done).map(t => t.id));
   const [habits, setHabits] = useState<string[]>([]);
