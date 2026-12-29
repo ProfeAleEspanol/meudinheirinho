@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {PGlite} from '@electric-sql/pglite';
 import {createVapidSigner,handlePushRequest,validEndpoint,type PushAdmin} from '../supabase/functions/send-reminders/handler.ts';
 
-const files=['20261228190545_family_auth_base.sql','20261228192337_parent_account_management.sql','20261228204344_task_tracking.sql','20261229010927_activity_reminders.sql'].map(x=>'migrations/'+x).concat('pending/push_notifications.sql');
+const files=['20261228190545_family_auth_base.sql','20261228192337_parent_account_management.sql','20261228204344_task_tracking.sql','20261229010927_activity_reminders.sql'].map(x=>'migrations/'+x).concat('migrations/20261229022945_push_notifications.sql');
 const ids=Array.from({length:5},(_,i)=>'20000000-0000-4000-8000-'+String(i+1).padStart(12,'0'));
 const endpoint=(i:number)=>'https://fcm.googleapis.com/fcm/send/fake-fixture-token-'+i+'Q7W8E9R0';
 test('push preferences and delivery claims enforce parental consent, ownership, recurrence, quiet hours and revocation',async()=>{

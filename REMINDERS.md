@@ -29,7 +29,7 @@ Referências oficiais:
 - Banco privado: `push_preferences`, `push_devices` e `push_attempts`. RPCs de preferências exigem vínculo ativo; as RPCs de processamento são exclusivas do service role. O worker aceita exclusivamente o token separado do agendador e permanece desativado até `PUSH_ENABLED=true`.
 - Um aviso genérico por dispositivo/hora-minuto, mesmo quando duas atividades têm o mesmo horário. Fuso de Brasília, recorrência e silêncio conferidos antes da reserva e novamente antes do envio. Cada tentativa é reservada atomicamente e não é repetida quando o resultado é incerto. Avisos vencem em 60 segundos e tentativas antigas expiram em sete dias. A entrega é de melhor esforço; tarefas concluídas/dispositivo desligado durante o envio podem ter um aviso já em trânsito.
 - Endpoint limitado a origens Web Push de Google (FCM), Mozilla e Apple; HTTPS sem redirecionamentos. Nenhuma chave privada no cliente. Nenhum endpoint ou body de provedor em logs. Mensagem fixa gerada no service worker, sem nomes/valores/títulos de tarefas.
-- A implantação depende de autorização específica. A SQL incremental está em `supabase/pending/push_notifications.sql` porque a CLI Supabase não está instalada no executor; depois de aplicar a migração autorizada, mover para `supabase/migrations/` com o identificador registrado pelo Supabase e ajustar o teste.
+- A implantação depende de autorização específica. A SQL incremental foi aplicada com autorização e está em `supabase/migrations/20261229022945_push_notifications.sql`, com identificador registrado pelo Supabase.
 
 ### Checklist de implantação (não executar sem autorização)
 
@@ -42,3 +42,6 @@ Referências oficiais:
 
 Referências adicionais: https://supabase.com/docs/guides/functions/pricing ; https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers ; https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe .
 
+
+### Situação do piloto hospedado
+Migração e função implantadas no projeto dedicado. Segredos configurados no dashboard Edge Function Secrets e token correspondente no Vault (nome meudinheirinho_push_cron_token). O worker permanece com PUSH_ENABLED=false; teste HTTP sem token retornou 401 e com token válido 503 Disabled. Teste transacional fictício no Postgres hospedado passou e foi revertido. Nenhuma inscrição de dispositivo real, cron ou notificação ativa. A interface informa modo piloto. Ainda é necessário teste de recebimento em aparelho real antes de habilitar o agendamento.

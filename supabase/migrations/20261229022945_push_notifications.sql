@@ -1,4 +1,4 @@
--- Draft for phase 3B. Do not apply until explicitly approved.
+-- Phase 3B. Applied in the dedicated pilot after authorization.
 -- Default disabled; no cron, secrets, notifications or extensions installed.
 create table app_private.push_preferences (
  child_id uuid primary key references public.children(id) on delete cascade,

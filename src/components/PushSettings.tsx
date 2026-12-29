@@ -35,6 +35,7 @@ export function PushSettings(){
  if(!loaded)return <Card><Heading>🔔 Notificações</Heading><Caption>{message||'Carregando configuração...'}</Caption>{message!==''&&<Button title="Tentar novamente" secondary onPress={()=>setRevision(n=>n+1)}/>}</Card>;
  if(isParent)return <Card>
   <Heading>🔔 Notificações no celular</Heading>
+  <Notice>Modo piloto: você pode configurar os avisos. O envio automático ainda não está ativado.</Notice>
   <Caption>Libere cada perfil. Depois, a criança permite os avisos no próprio aparelho. Nenhum nome, tarefa ou saldo aparece na tela bloqueada.</Caption>
   {settings.map(setting=><ParentPreference key={setting.child_id+':'+setting.enabled+':'+setting.quiet_start+':'+setting.quiet_end} setting={setting}
     name={auth.children?.find(child=>child.id===setting.child_id)?.display_name??'Perfil infantil'}
@@ -107,6 +108,7 @@ function ChildPreference({setting,refresh}:{setting:Setting|undefined;refresh:()
  }
  return <Card>
   <Heading>🔔 Meus lembretes</Heading>
+  <Notice>Modo piloto: os avisos automáticos ainda não estão ativados.</Notice>
   {!enabled?<Copy>Peça ao responsável para liberar as notificações no celular.</Copy>:
    !pushSupported()?<>
     <Copy>Este navegador ainda não permite notificações web.</Copy>
