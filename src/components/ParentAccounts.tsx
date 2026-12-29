@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { FunctionsHttpError } from '@supabase/supabase-js';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useAuth } from '@/auth/AuthProvider';
 import { Button, Caption, Card, Copy, Heading, Notice } from '@/components/ui';
@@ -24,6 +25,10 @@ export function ParentAccounts() {
     try {
       const result = await supabase.functions.invoke('manage-child-account', { body });
       if (result.error || result.data?.ok !== true) {
+        if(body.action==='create' && result.error instanceof FunctionsHttpError && result.error.context?.status===409){
+          setMessage('Não foi possível criar este acesso. Verifique se o e-mail é exclusivo (não usado por outro perfil) e se não atingiu o limite de perfis.');
+          return false;
+        }
         setMessage('Não foi possível concluir. Confira se o servidor foi ativado e fale com a administração antes de repetir o cadastro.');
         return false;
       }

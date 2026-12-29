@@ -46,3 +46,14 @@ A base inicial e o gerenciamento de acessos foram implantados no projeto dedicad
 - [x] Smoke test da hospedagem: raiz e rotas de criança/responsável HTTP 200 com cabeçalhos noindex, no-referrer, DENY; ambas as rotas redirecionaram para o login no navegador sem sessão.
 - [ ] Testes de interface autenticada em dispositivos com perfil fictício, lembretes com horário, descontos revisados, fechamento mensal, pagamentos e cofrinhos.
 - Atribuição compartilhada cria uma atividade por criança, sem dividir automaticamente um único valor. Atividades recorrentes vigentes a partir da criação; submissão apenas na data prevista em horário de São Paulo. Teto fixo nesta fase, sujeito à configuração futura. O teto não garante R$ 50 se as tarefas aprovadas somarem menos. Não usar como carteira financeira ou em produção antes de validar os fluxos hospedados.
+
+## Fase 3A — agenda de lembretes (em desenvolvimento)
+- [x] Cadastro/edição de até três horários (HH:MM) por atividade, opcionais, em `America/Sao_Paulo`.
+- [x] Migração incremental local mantém tarefas antigas com lista vazia. Nova RPC de criação atômica e edição parental, validação SQL e compatibilidade com clientes anteriores; sem alteração no cálculo de créditos.
+- [x] Agenda individual atualizada durante o uso: alerta visual, horários futuros, adiar 10 minutos nesta sessão, concluir atividade; suprime agenda quando a ocorrência está pendente ou aprovada. Atualização periódica dos dados para incorporar alterações dos pais. Não há alerta com aplicativo fechado.
+- [x] Melhorias de formulário: seleção inicial quando há um único perfil ativo, valor com prefixo R$, mensagens de validação próximas ao formulário e orientação sobre conflito de e-mail. Nenhum dado familiar incluído no código.
+- [x] Nove testes automatizados locais aprovados, incluindo agenda, fuso/virada do dia, compatibilidade de atividades antigas, atomicidade/idempotência, RLS, criação/edição e supressão após envio/aprovação. TypeScript, lint e compilação web concluídos.
+- [x] Fluxo hospedado anterior: login adulto, criação de perfil fictício e duas atividades via API confirmados; etapa não garante conclusão/aprovação autenticada.
+- [x] Migração autorizada aplicada no Supabase dedicado. Conferidos RLS, preservação de todas as tarefas e perfis existentes, ausência de leitura anônima, negação de escrita direta e execução anônima das novas RPCs.
+- [ ] Publicação da versão web autorizada em andamento. Smoke da interface autenticada com perfil fictício não executado localmente (binário Chromium ausente); verificar na hospedagem.
+- [ ] Fase 3B: entrega de notificações com app fechado, consentimento por dispositivo, silêncio, opt-out/saída/revogação, fila idempotente, testes Android/iOS, sem conteúdo pessoal na tela bloqueada. Consulte REMINDERS.md.

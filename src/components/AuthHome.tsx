@@ -43,7 +43,7 @@ export function AuthHome() {
           <Copy>{auth.familyName}</Copy>
           {auth.children?.map(child => <View key={child.id} style={s.child}><Text style={s.avatar}>{child.avatar}</Text><View style={{flex:1}}><Copy>{child.display_name}</Copy><Caption>{child.active ? 'Perfil individual · ativo' : 'Acesso bloqueado'}</Caption></View></View>)}
           {!auth.children?.length && <Caption>Nenhum perfil infantil vinculado.</Caption>}
-          <Notice>As contas são individuais. Cofrinhos, descontos revisados, lembretes e fechamento mensal ainda estão em desenvolvimento.</Notice>
+          <Notice>As contas são individuais. Cofrinhos, descontos revisados, notificações em segundo plano e fechamento mensal ainda estão em desenvolvimento.</Notice>
         </Card>
         {auth.membership?.role === 'parent' && <ParentAccounts />}
         <TaskBoard />

@@ -5,7 +5,7 @@ import {PGlite} from '@electric-sql/pglite';
 import {parseCents,parseDate,dueToday,type Task} from '../src/domain/tasks.ts';
 
 test('task form validates integer cents and dates',()=>{
- assert.equal(parseCents('0,30'),30);assert.equal(parseCents('1.5'),150);assert.equal(parseCents('0'),null);
+ assert.equal(parseCents('0,30'),30);assert.equal(parseCents('R$ 0,30'),30);assert.equal(parseCents('R$ 50,01'),null);assert.equal(parseCents('R$ -1,00'),null);assert.equal(parseCents('1.5'),150);assert.equal(parseCents('0'),null);
  assert.equal(parseCents('1.345'),null);assert.equal(parseCents('50,01'),null);assert.equal(parseDate('29/02/2027'),null);
  assert.equal(parseDate('29/02/2028'),'2028-02-29');
  const t:Task={id:'1',child_id:'2',title:'Example',kind:'habit',amount_cents:0,recurrence:'weekly',weekday:1,scheduled_date:null,starts_on:'2026-12-01',active:true};
