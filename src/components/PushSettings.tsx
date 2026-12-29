@@ -78,6 +78,7 @@ function ParentPreference({setting,name,refresh}:{setting:Setting;name:string;re
 function ChildPreference({setting,refresh}:{setting:Setting|undefined;refresh:()=>void}){
  const [registration,setRegistration]=useState<ServiceWorkerRegistration|null>(null);
  const [registered,setRegistered]=useState(false);
+ const [testAllowed,setTestAllowed]=useState(false);
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
  const [revision,setRevision]=useState(0);
@@ -88,7 +89,8 @@ function ChildPreference({setting,refresh}:{setting:Setting|undefined;refresh:()
   void preparePush().then(async reg=>{
    if(!reg||!active)return;
    const result=await deviceRegistered(reg);
-   if(active){setRegistration(reg);setRegistered(result);}
+   const check=await supabase?.rpc('push_test_allowed');
+   if(active){setRegistration(reg);setRegistered(result);setTestAllowed(!check?.error&&check?.data===true);}
   }).catch(()=>{if(active)setMessage('Não foi possível preparar este aparelho.');});
   return()=>{active=false;};
  },[enabled,revision]);
@@ -106,6 +108,18 @@ function ChildPreference({setting,refresh}:{setting:Setting|undefined;refresh:()
   }catch{setMessage('Não foi possível alterar os avisos. Tente novamente.');}
   finally{setBusy(false);}
  }
+ async function testDevice(){
+  if(busy||!registration||!registered||!testAllowed||!supabase)return;
+  setBusy(true);setMessage('');
+  try{
+   const subscription=await registration.pushManager.getSubscription();
+   if(!subscription){setRegistered(false);setMessage('Ative os avisos neste aparelho primeiro.');return;}
+   const {data,error}=await supabase.functions.invoke('send-reminders',{headers:{'x-push-test':'1'},body:{endpoint:subscription.endpoint}});
+   if(error||data?.code!=='accepted'){setMessage('O teste não foi aceito. Confira a liberação, conexão e permissão; aguarde 5 minutos antes de tentar novamente.');return;}
+   setMessage('Pedido aceito pelo provedor. Confira se o aviso apareceu neste aparelho (o recebimento não é garantido).');
+  }catch{setMessage('Não foi possível solicitar o teste.');}
+  finally{setBusy(false);}
+ }
  return <Card>
   <Heading>🔔 Meus lembretes</Heading>
   <Notice>Modo piloto: os avisos automáticos ainda não estão ativados.</Notice>
@@ -117,6 +131,7 @@ function ChildPreference({setting,refresh}:{setting:Setting|undefined;refresh:()
     <Copy>{registered?'Notificações ativas neste aparelho.':'Receba um aviso quando chegar o horário de uma atividade.'}</Copy>
     {setting&&<Caption>Silêncio: {formatReminderTime(setting.quiet_start)} às {formatReminderTime(setting.quiet_end)}. Horário de Brasília.</Caption>}
     {registration?<Button title={busy?'Aguarde...':registered?'Desligar neste aparelho':'Ativar neste aparelho'} onPress={()=>void toggle()}/>:<Button title="Verificar disponibilidade" secondary onPress={()=>setRevision(n=>n+1)}/>}
+    {registered&&testAllowed&&<><Button title={busy?'Aguarde...':'Enviar aviso de teste neste aparelho'} secondary onPress={()=>void testDevice()}/><Caption>Somente neste perfil de teste autorizado, com intervalo de 5 minutos. O aviso manual não depende de uma tarefa ou horário.</Caption></>}
     <Caption>Os avisos não exibem dados pessoais. Entre no aplicativo para conferir e concluir suas atividades.</Caption>
    </>}
   {!!message&&<Notice>{message}</Notice>}

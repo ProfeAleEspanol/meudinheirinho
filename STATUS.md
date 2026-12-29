@@ -69,3 +69,9 @@ A base inicial e o gerenciamento de acessos foram implantados no projeto dedicad
 - [ ] Testar recebimento em aparelho real com perfil fictício, autorizar agendamento e envio. PUSH_ENABLED=false; não há cron nem avisos automáticos.
 - CLI Supabase e runtime Deno indisponíveis localmente. Teste Postgres via PGlite e handler via Node. O ponto de entrada Edge exige validação na hospedagem antes de habilitar. Consulte REMINDERS.md.
 - A branch de desenvolvimento não dispara deploy automático (vercel.json); a publicação continua manual e explícita.
+
+## Fase 3B — teste manual por aparelho
+- [x] Migração 20261229132928 aplicada; tabela privada de perfis temporariamente autorizados, sem nenhum perfil marcado. RLS ativa, acesso direto e anônimo negados, reserva de teste somente service role.
+- [x] Função hospedada atualizada com teste por JWT, perfil fictício autorizado e inscrição do próprio aparelho, limite de 5 minutos, sem agendamento. Teste transacional remoto passou e foi revertido; perfis e tarefas anteriores preservados.
+- [x] 15 testes automatizados locais aprovados, incluindo isolamento, expiração, limitação e rejeição de origem/JWT no endpoint de teste.
+- [ ] Confirmar perfil fictício com responsável, marcar autorização com prazo, publicar interface, ativar no Android e iPhone e confirmar recebimento em cada aparelho. Nenhum push real/enviador automático ativado.
