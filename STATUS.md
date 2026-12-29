@@ -74,4 +74,5 @@ A base inicial e o gerenciamento de acessos foram implantados no projeto dedicad
 - [x] Migração 20261229132928 aplicada; tabela privada de perfis temporariamente autorizados, sem nenhum perfil marcado. RLS ativa, acesso direto e anônimo negados, reserva de teste somente service role.
 - [x] Função hospedada atualizada com teste por JWT, perfil fictício autorizado e inscrição do próprio aparelho, limite de 5 minutos, sem agendamento. Teste transacional remoto passou e foi revertido; perfis e tarefas anteriores preservados.
 - [x] 15 testes automatizados locais aprovados, incluindo isolamento, expiração, limitação e rejeição de origem/JWT no endpoint de teste.
-- [ ] Confirmar perfil fictício com responsável, marcar autorização com prazo, publicar interface, ativar no Android e iPhone e confirmar recebimento em cada aparelho. Nenhum push real/enviador automático ativado.
+- [x] Interface publicada na Vercel (commit 20e2e4b), bundle do botão verificado HTTP 200. Edge: preflight HTTP 204, JWT ausente/inválido 401, origem errada 403, cron sem token 401; RPCs anônimas 401.
+- [ ] Confirmar perfil fictício com responsável, marcar autorização com prazo, ativar no Android e iPhone e confirmar recebimento em cada aparelho. Nenhum push real/enviador automático ativado.
