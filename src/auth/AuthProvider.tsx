@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { AppState, Platform } from 'react-native';
 import type { Session } from '@supabase/supabase-js';
 import { supabase, invalidAuthConfiguration } from '@/lib/supabase';
+import { publicPushKey, stopDevice } from '@/lib/push';
 
 export type Membership = { family_id: string; role: 'parent' | 'child' };
 export type Child = { id: string; display_name: string; avatar: string; color: string; active: boolean };
@@ -100,6 +101,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const signOut = async () => {
     if (!supabase) return null;
     try {
+      if (publicPushKey() && !await stopDevice()) return 'Não foi possível desligar os avisos deste aparelho. Confira a conexão antes de sair.';
       const { error } = await supabase.auth.signOut({ scope: 'local' });
       if (error) return 'Não foi possível sair agora. Feche o aplicativo antes de compartilhar o aparelho.';
       setVerified(null);

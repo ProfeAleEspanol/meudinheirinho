@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, cpSync } from 'node:fs';
 import { loadEnvFile } from 'node:process';
 // For local builds only, load the ignored configuration if it exists. In
 // hosted builds Vercel provides the two publishable variables directly.
@@ -19,4 +19,8 @@ if (!valid || !key?.startsWith('sb_publishable_')) {
 const result = spawnSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'build:web'], {
   stdio: 'inherit', env: process.env, shell: process.platform === 'win32'
 });
-process.exit(result.status ?? 1);
+if (result.status !== 0) process.exit(result.status ?? 1);
+cpSync('public', 'dist', { recursive: true });
+const html = readFileSync('dist/index.html', 'utf8');
+if (!html.includes('</head>')) throw new Error('Build did not produce HTML head');
+writeFileSync('dist/index.html',html.replace('</head>','<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icons/icon-192.png"><meta name="theme-color" content="#1F7354"></head>'));

@@ -505,6 +505,9 @@
   "functions": {
     "manage-child-account": {
       "verify_jwt": false
+    },
+    "send-reminders": {
+      "verify_jwt": false
     }
   }
 }

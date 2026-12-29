@@ -55,5 +55,14 @@ A base inicial e o gerenciamento de acessos foram implantados no projeto dedicad
 - [x] Nove testes automatizados locais aprovados, incluindo agenda, fuso/virada do dia, compatibilidade de atividades antigas, atomicidade/idempotência, RLS, criação/edição e supressão após envio/aprovação. TypeScript, lint e compilação web concluídos.
 - [x] Fluxo hospedado anterior: login adulto, criação de perfil fictício e duas atividades via API confirmados; etapa não garante conclusão/aprovação autenticada.
 - [x] Migração autorizada aplicada no Supabase dedicado. Conferidos RLS, preservação de todas as tarefas e perfis existentes, ausência de leitura anônima, negação de escrita direta e execução anônima das novas RPCs.
-- [ ] Publicação da versão web autorizada em andamento. Smoke da interface autenticada com perfil fictício não executado localmente (binário Chromium ausente); verificar na hospedagem.
+- [x] Publicação web da fase 3A concluída (commit 3e3cc5c). Login observado na raiz e redirecionamento de ambas as áreas sem sessão. Testes autenticados dos lembretes nos aparelhos continuam pendentes.
 - [ ] Fase 3B: entrega de notificações com app fechado, consentimento por dispositivo, silêncio, opt-out/saída/revogação, fila idempotente, testes Android/iOS, sem conteúdo pessoal na tela bloqueada. Consulte REMINDERS.md.
+
+## Fase 3B — Web Push (preparação local; envio desativado)
+- [x] PWA instalável, manifesto, ícones, service worker sem cache e aviso de texto fixo.
+- [x] Preferências parentais, silêncio inicial sugerido 22h–07h, opt-in do aparelho e revogação na saída/bloqueio.
+- [x] SQL incremental em supabase/pending, worker com VAPID ES256, validação de origens, segredo separado do agendador e tentativas idempotentes em esquema privado.
+- [x] Testes locais de autorização, silêncio, conclusão, bloqueio, duplicação, assinatura VAPID, handler e conteúdo fixo.
+- [ ] Revisão/implantação remota, geração segura de segredos, advisors, teste real Android/iOS, agendamento e autorização de envio real. Nenhuma migração/cron/deploy ou serviço pago ativado nesta fase.
+- CLI Supabase e runtime Deno indisponíveis localmente. Teste Postgres via PGlite e handler via Node. O ponto de entrada Edge exige validação na hospedagem antes de habilitar. Consulte REMINDERS.md.
+- A branch de desenvolvimento não dispara deploy automático (vercel.json); a publicação continua manual e explícita.

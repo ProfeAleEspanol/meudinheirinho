@@ -21,3 +21,24 @@ Referências oficiais:
 - https://supabase.com/docs/guides/cron
 - https://supabase.com/docs/guides/functions/schedule-functions
 - https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
+
+## Implementação local da fase 3B — ainda desativada
+
+- PWA com manifesto, ícones e service worker dedicado a Web Push. Nenhum cache de dados, nenhum payload, nenhum token de sessão, nenhum rastreamento. Clique no aviso abre a raiz protegida; sessão continua apenas em memória.
+- Liberação explícita por perfil pelos pais, silêncio configurável (sugestão inicial 22:00–07:00, hora de Brasília) e permissão por aparelho. Até cinco inscrições por perfil. Desligar a permissão parental remove todas as inscrições; bloquear conta também desativa a preferência. Sair tenta desligar a inscrição local e seu vínculo remoto. Não reatribui inscrição existente de outra conta.
+- Banco privado: `push_preferences`, `push_devices` e `push_attempts`. RPCs de preferências exigem vínculo ativo; as RPCs de processamento são exclusivas do service role. O worker aceita exclusivamente o token separado do agendador e permanece desativado até `PUSH_ENABLED=true`.
+- Um aviso genérico por dispositivo/hora-minuto, mesmo quando duas atividades têm o mesmo horário. Fuso de Brasília, recorrência e silêncio conferidos antes da reserva e novamente antes do envio. Cada tentativa é reservada atomicamente e não é repetida quando o resultado é incerto. Avisos vencem em 60 segundos e tentativas antigas expiram em sete dias. A entrega é de melhor esforço; tarefas concluídas/dispositivo desligado durante o envio podem ter um aviso já em trânsito.
+- Endpoint limitado a origens Web Push de Google (FCM), Mozilla e Apple; HTTPS sem redirecionamentos. Nenhuma chave privada no cliente. Nenhum endpoint ou body de provedor em logs. Mensagem fixa gerada no service worker, sem nomes/valores/títulos de tarefas.
+- A implantação depende de autorização específica. A SQL incremental está em `supabase/pending/push_notifications.sql` porque a CLI Supabase não está instalada no executor; depois de aplicar a migração autorizada, mover para `supabase/migrations/` com o identificador registrado pelo Supabase e ajustar o teste.
+
+### Checklist de implantação (não executar sem autorização)
+
+1. Aplicar a migração somente no projeto dedicado, verificar RLS, grants, anon 401/403 e preservação dos cadastros existentes. Verificar advisors.
+2. Gerar par ECDSA P-256 dedicado e segredo aleatório do cron (32 bytes ou mais). Em armazenamento seguro, manter a chave privada JWK em `PUSH_VAPID_PRIVATE_JWK`, a URL HTTPS pública verificada em `PUSH_VAPID_SUBJECT`, o segredo do cron em `PUSH_CRON_TOKEN` e inicialmente `PUSH_ENABLED=false`. Armazenar o token correspondente somente no Vault para o agendamento. Não publicar esses valores no Git nem mostrar em logs/chat. O valor público VAPID é um ponto EC não comprimido de 65 bytes (0x04, x de 32 bytes e y de 32 bytes), base64url sem padding.
+3. Implantar `send-reminders` com verify_jwt=false; o handler valida o segredo dedicado, não aceita chave pública ou JWT de usuário. Confirmar 401 sem segredo e 503 com segredo enquanto pausado. Autorizar a chave VAPID **pública** no ambiente de produção Vercel, `EXPO_PUBLIC_VAPID_KEY`, e publicar o commit correto. Chave de assinatura privada permanece só no Supabase. Se a chave pública estiver ausente, não exibir o painel de push.
+4. Ainda sem cron, testar um perfil fictício em um dispositivo real com autorização dos responsáveis: conectar, conceder/negar permissão, ver o ícone instalado, desligar, sair, bloquear acesso e não vazar conteúdo. Só depois habilitar worker e fazer teste controlado com uma atividade fictícia e uma chamada autenticada no minuto previsto. Não usar crianças reais no primeiro teste. Exercitar Android e iOS; cobertura de navegadores/provedores não é garantida.
+5. Só com autorização, instalar/habilitar `pg_cron` e `pg_net`, usar Vault para o token dedicado e URL do projeto, configurar POST por minuto com `x-reminder-token` e timeout suficiente. Não incluir valores de token no comando persistido de cron; selecionar o segredo do Vault no momento da chamada. Agendamento não deve receber/tratar dados dos clientes. Restringir acesso à fila pg_net. Ativar `PUSH_ENABLED` após inspeção, considerar aproximadamente 44.640 invocações por mês de 31 dias (antes de outras funções), dentro da franquia Free anunciada de 500.000, sem garantia de disponibilidade/cota; confirmar plano e uso antes de agendar. Não contratar serviço pago.
+6. Desativação imediata: pausar job e colocar `PUSH_ENABLED=false`. Usuário/parent mantém agenda da fase 3A sem depender do envio push.
+
+Referências adicionais: https://supabase.com/docs/guides/functions/pricing ; https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers ; https://developer.mozilla.org/en-US/docs/Web/API/PushManager/subscribe .
+
